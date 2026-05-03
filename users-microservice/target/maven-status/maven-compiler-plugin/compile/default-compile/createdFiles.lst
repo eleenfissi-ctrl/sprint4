@@ -1,0 +1,15 @@
+com\nadhem\users\security\SecurityBeansConfiguration.class
+com\nadhem\users\UsersMicroserviceApplication.class
+com\nadhem\users\restControllers\UserRestController.class
+com\nadhem\users\security\JWTAuthorizationFilter.class
+com\nadhem\users\entities\User.class
+com\nadhem\users\repos\UserRepository.class
+com\nadhem\users\service\UserService.class
+com\nadhem\users\security\SecParams.class
+com\nadhem\users\repos\RoleRepository.class
+com\nadhem\users\security\SecurityConfig.class
+com\nadhem\users\service\UserServiceImpl.class
+com\nadhem\users\security\JWTAuthenticationFilter.class
+com\nadhem\users\security\SecurityConfig$1.class
+com\nadhem\users\entities\Role.class
+com\nadhem\users\security\MyUserDetailsService.class

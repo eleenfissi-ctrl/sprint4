@@ -1,0 +1,14 @@
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\entities\User.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\security\SecurityConfig.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\repos\RoleRepository.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\repos\UserRepository.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\service\UserService.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\service\UserServiceImpl.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\security\SecParams.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\UsersMicroserviceApplication.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\security\JWTAuthenticationFilter.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\security\JWTAuthorizationFilter.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\security\MyUserDetailsService.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\entities\Role.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\restControllers\UserRestController.java
+C:\miniprojetspringboot\users-microservice\src\main\java\com\nadhem\users\security\SecurityBeansConfiguration.java
