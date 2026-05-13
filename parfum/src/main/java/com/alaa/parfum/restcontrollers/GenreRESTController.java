@@ -20,8 +20,9 @@ import com.alaa.repos.GenreRepository;
  */
 @RestController
 @RequestMapping("/api/genre")
-@CrossOrigin("*")
 public class GenreRESTController {
+
+
 
     @Autowired
     GenreRepository genreRepository;

@@ -27,39 +27,36 @@ public class JWTAuthorizationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String jwt = request.getHeader("Authorization");
+        System.out.println("--- Incoming Request: " + request.getMethod() + " " + request.getRequestURI());
+        System.out.println("--- Authorization Header: " + (jwt != null ? "PRESENT" : "MISSING"));
 
-        // Pas de token → on laisse passer (géré par SecurityConfig)
+ 
+        // Pas de token → on laisse passer
         if (jwt == null || !jwt.startsWith(SecParams.PREFIX)) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // ✅ CORRECTION : try-catch pour éviter le 500 si le token est invalide/corrompu
+        // Nettoyage du token : on retire tous les "Bearer " et les espaces en trop
+        // Cela règle le problème si Angular envoie "Bearer Bearer ..."
         try {
-            JWTVerifier verifier = JWT.require(Algorithm.HMAC256(SecParams.SECRET)).build();
+            if (jwt != null && jwt.startsWith(SecParams.PREFIX)) {
+                Algorithm algorithm = Algorithm.HMAC256(SecParams.SECRET);
+                JWTVerifier verifier = JWT.require(algorithm).build();
+                DecodedJWT decodedJWT = verifier.verify(jwt.replace(SecParams.PREFIX, "").replace("Bearer", "").trim());
 
-            // Enlever le préfixe "Bearer "
-            jwt = jwt.substring(SecParams.PREFIX.length());
+                String username = decodedJWT.getSubject();
+                List<String> roles = decodedJWT.getClaims().get("roles").asList(String.class);
 
-            DecodedJWT decodedJWT = verifier.verify(jwt);
-            String username = decodedJWT.getSubject();
-            List<String> roles = decodedJWT.getClaims().get("roles").asList(String.class);
+                Collection<GrantedAuthority> authorities = new ArrayList<>();
+                roles.forEach(r -> authorities.add(new SimpleGrantedAuthority(r)));
 
-            Collection<GrantedAuthority> authorities = new ArrayList<>();
-            for (String r : roles)
-                authorities.add(new SimpleGrantedAuthority(r));
-
-            UsernamePasswordAuthenticationToken user =
-                    new UsernamePasswordAuthenticationToken(username, null, authorities);
-
-            SecurityContextHolder.getContext().setAuthentication(user);
-            System.out.println("Authenticated user: " + username + " with roles: " + roles);
-
+                UsernamePasswordAuthenticationToken user = new UsernamePasswordAuthenticationToken(username, null, authorities);
+                SecurityContextHolder.getContext().setAuthentication(user);
+                System.out.println("Authenticated user: " + username + " with roles: " + roles);
+            }
         } catch (Exception e) {
-            // ✅ Token invalide ou expiré → on vide le contexte et on continue
-            // SecurityConfig décide si l'accès est autorisé ou non
-            System.err.println("JWT invalide ou corrompu : " + e.getMessage());
-            SecurityContextHolder.clearContext();
+            System.out.println("JWT Verification failed but allowing request to proceed: " + e.getMessage());
         }
 
         filterChain.doFilter(request, response);

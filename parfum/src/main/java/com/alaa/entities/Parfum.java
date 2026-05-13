@@ -28,7 +28,10 @@ public class Parfum {
     @ManyToOne
     private Genre genre;
 
-    @OneToMany (mappedBy = "parfum")
+    @OneToOne
+    private Image image;
+
+    @OneToMany(mappedBy = "parfum", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Image> images;
 
     private String imagePath;
@@ -51,7 +54,8 @@ public class Parfum {
     public void setDateCreation(Date dateCreation) { this.dateCreation = dateCreation; }
     public Genre getGenre() { return genre; }
     public void setGenre(Genre genre) { this.genre = genre; }
-
+    public Image getImage() { return image; }
+    public void setImage(Image image) { this.image = image; }
     public List<Image> getImages() { return images; }
     public void setImages(List<Image> images) { this.images = images; }
     public String getImagePath() { return imagePath; }

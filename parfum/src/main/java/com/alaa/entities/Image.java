@@ -20,17 +20,18 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Image {
- @Id
- @GeneratedValue(strategy = GenerationType.IDENTITY)
- private Long idImage ;
- private String name ;
- private String type ;
- @Column( name = "IMAGE" , length = 4048576 )
- @Lob
- private byte[] image;
- 
- @ManyToOne()
- @JoinColumn (name="PARFUM_ID")
- @JsonIgnore
- private Parfum parfum;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idImage;
+    private String name;
+    private String type;
+
+    @Column(name = "IMAGE", length = 4048576)
+    @Lob
+    private byte[] image;
+
+    @ManyToOne()
+    @JoinColumn(name = "PARFUM_ID")
+    @JsonIgnore
+    private Parfum parfum;
 }

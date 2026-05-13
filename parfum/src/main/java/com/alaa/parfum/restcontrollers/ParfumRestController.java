@@ -2,56 +2,73 @@ package com.alaa.parfum.restcontrollers;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
-import com.alaa.entities.Parfum;
+import com.alaa.dto.ParfumDTO;
 import com.alaa.parfum.service.ParfumService;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*")
 public class ParfumRestController {
+
+
 
     @Autowired
     ParfumService parfumService;
 
-    // ✅ CORRECTION : ajout du "/" devant "all" → /api/all
-    @RequestMapping(path = "/all", method = RequestMethod.GET)
-    public List<Parfum> getAllParfums() {
-        return parfumService.getAllParfums();
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Le contrôleur Parfum répond bien !";
     }
 
-    @RequestMapping(value = "/getbyid/{id}", method = RequestMethod.GET)
-    public Parfum getParfumById(@PathVariable("id") Long id) {
-        return parfumService.getParfum(id);
+
+    @GetMapping("/all")
+    public List<ParfumDTO> getAllParfums() {
+        return parfumService.getAllParfumsDTO();
     }
 
-    @RequestMapping(path = "/addprod", method = RequestMethod.POST)
-    public Parfum createParfum(@RequestBody Parfum parfum) {
-        return parfumService.saveParfum(parfum);
+    @GetMapping("/getbyid/{id}")
+    public ParfumDTO getParfumById(@PathVariable("id") Long id) {
+        return parfumService.getParfumDTO(id);
     }
 
-    @RequestMapping(path = "/updateprod", method = RequestMethod.PUT)
-    public Parfum updateParfum(@RequestBody Parfum parfum) {
-        return parfumService.updateParfum(parfum);
+    @PostMapping("/addprod")
+    public ParfumDTO createParfum(@RequestBody ParfumDTO parfumDTO) {
+        System.out.println("--- Tentative d'ajout du parfum : " + parfumDTO.getNomParfum());
+        return parfumService.saveParfumDTO(parfumDTO);
     }
 
-    @RequestMapping(value = "/delprod/{id}", method = RequestMethod.DELETE)
+
+    @PutMapping("/updateprod")
+    public ParfumDTO updateParfum(@RequestBody ParfumDTO parfumDTO) {
+        return parfumService.updateParfumDTO(parfumDTO);
+    }
+
+    @DeleteMapping("/delprod/{id}")
     public void deleteParfum(@PathVariable("id") Long id) {
         parfumService.deleteParfumById(id);
     }
 
-    @RequestMapping(value = "/prodscat/{idGenre}", method = RequestMethod.GET)
-    public List<Parfum> getParfumsByGenreId(@PathVariable("idGenre") Long idGenre) {
-        return parfumService.findByGenreIdGenre(idGenre);
+    @GetMapping("/prodscat/{idGenre}")
+    public List<ParfumDTO> getParfumsByGenreId(@PathVariable("idGenre") Long idGenre) {
+        return parfumService.findByGenreIdGenreDTO(idGenre);
     }
 
-    @RequestMapping(value = "/parfumsByName/{nom}", method = RequestMethod.GET)
-    public List<Parfum> findByNomParfumContains(@PathVariable("nom") String nom) {
-        return parfumService.findByNomParfumContains(nom);
+    @GetMapping("/parfumsByName/{nom}")
+    public List<ParfumDTO> findByNomParfumContains(@PathVariable("nom") String nom) {
+        return parfumService.findByNomParfumContainsDTO(nom);
+    }
+
+    @GetMapping("/auth")
+    public Authentication getAuth(Authentication auth) {
+        return auth;
     }
 }

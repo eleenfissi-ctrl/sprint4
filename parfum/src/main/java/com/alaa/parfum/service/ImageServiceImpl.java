@@ -20,10 +20,10 @@ public class ImageServiceImpl implements ImageService {
     ImageRepository imageRepository;
 
     @Autowired
-    ParfumService parfumService;
+    ParfumService produitService;
 
     @Autowired
-    ParfumRepository parfumRepository;
+    ParfumRepository produitRepository;
 
     @Override
     public Image uplaodImage(MultipartFile file) throws IOException {
@@ -70,7 +70,7 @@ public class ImageServiceImpl implements ImageService {
 
     @Override
     public List<Image> getImagesParProd(Long prodId) {
-        Parfum p = parfumRepository.findById(prodId).get();
+        Parfum p = produitRepository.findById(prodId).get();
         return p.getImages();
     }
 }

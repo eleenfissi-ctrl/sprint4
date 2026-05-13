@@ -1,0 +1,3 @@
+com\alaa\oauth2\web\MyController.class
+com\alaa\oauth2\OAuth2Application.class
+com\alaa\oauth2\security\SecurityConfig.class

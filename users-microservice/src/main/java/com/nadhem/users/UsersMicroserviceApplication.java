@@ -20,23 +20,28 @@ public class UsersMicroserviceApplication {
         SpringApplication.run(UsersMicroserviceApplication.class, args);
     }
 
-    /*
     @PostConstruct
     void init_users() {
-        // ajouter les rles
-        userService.addRole(new Role(null, "ADMIN"));
-        userService.addRole(new Role(null, "USER"));
-        
-        // ajouter les users
-        userService.saveUser(new User(null, "admin", "123", true, null));
-        userService.saveUser(new User(null, "nadhem", "123", true, null));
-        userService.saveUser(new User(null, "yassine", "123", true, null));
-        
-        // ajouter les rles aux users
-        userService.addRoleToUser("admin", "ADMIN");
-        userService.addRoleToUser("admin", "USER");
-        userService.addRoleToUser("nadhem", "USER");
-        userService.addRoleToUser("yassine", "USER");
+        // On n'initialise que si aucun utilisateur n'existe pour éviter les erreurs de doublons
+        if (userService.findAllUsers().isEmpty()) {
+            // ajouter les roles
+            userService.addRole(new Role(null, "ADMIN"));
+            userService.addRole(new Role(null, "USER"));
+            
+            // ajouter les users
+            userService.saveUser(new User(null, "admin", "123", "admin@gmail.com", true, null));
+            userService.saveUser(new User(null, "nadhem", "123", "nadhem@gmail.com", true, null));
+            userService.saveUser(new User(null, "yassine", "123", "yassine@gmail.com", true, null));
+            
+            // ajouter les roles aux users
+            userService.addRoleToUser("admin", "ADMIN");
+            userService.addRoleToUser("admin", "USER");
+            userService.addRoleToUser("nadhem", "USER");
+            userService.addRoleToUser("yassine", "USER");
+            
+            System.out.println("Utilisateurs initialisés avec succès !");
+        }
     }
-    */
+
+
 }

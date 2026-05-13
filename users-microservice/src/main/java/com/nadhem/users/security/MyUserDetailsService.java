@@ -30,6 +30,14 @@ public class MyUserDetailsService implements UserDetailsService {
             auths.add(authority);
         });
         
-        return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(), auths);
+        return new org.springframework.security.core.userdetails.User(
+            user.getUsername(), 
+            user.getPassword(), 
+            user.getEnabled(), // Is enabled
+            true, 
+            true, 
+            true, 
+            auths
+        );
     }
 }
